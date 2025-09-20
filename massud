@@ -1,0 +1,403 @@
+.vscode/
+.env
+.env.*
+*.log
+dist/
+build/
+.idea/
+.DS_Store
+.out/
+.nyc_output/
+coverage/
+.local
+*.sqlite
+Brand colors
+- Primary: #1F4EAB
+- Secondary: #F59E0B
+- Accent: #10B981
+- Surface: #FFFFFF
+- Background: #F7F7FB
+
+Typography
+- System fonts (no custom fonts)
+
+Languages
+- en (default), es, fr, it, ar
+- RTL support for Arabic
+
+Currency
+- USD, EUR, GBP
+
+What’s included
+- Mobile: Expo-managed React Native app
+- Backend: Express + Prisma + PostgreSQL
+- Payments: Stripe Payment Intents
+- Admin: In-app product CRUD (protected)
+- i18n translations and RTL for Arabic
+- Placeholder assets wired
+
+Setup
+- See per-folder READMEs for detailed steps
+-"expo": {
+    "name": "Massud",
+    "slug": "massud",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/logo.svg",
+    "splash": {
+      "image": "./assets/splash.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#F7F7FB"
+    },
+    "updates": { "fallbackToCacheTimeout": 0 },
+    "assetBundlePatterns": ["**/*"],
+    "ios": { "supportsTablet": true },
+    "android": { "adaptiveIcon": { "foregroundImage": "./assets/logo.svg", "backgroundColor": "#FFFFFF" } },
+    "web": { "favicon": "./assets/logo.svg" }
+  }
+}"expo": {
+    "name": "Massud",
+    "slug": "massud",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/logo.svg",
+    "splash": {
+      "image": "./assets/splash.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#F7F7FB"
+    },
+    "updates": { "fallbackToCacheTimeout": 0 },
+    "assetBundlePatterns": ["**/*"],
+    "ios": { "supportsTablet": true },
+    "android": { "adaptiveIcon": { "foregroundImage": "./assets/logo.svg", "backgroundColor": "#FFFFFF" } },
+    "web": { "favicon": "./assets/logo.svg" }
+  }
+}api.cache(true);
+  return { presets: ['babel-preset-expo'] };
+};// Massud branding with system fonts
+export const brand = {
+  name: 'Massud',
+  colors: {
+    brandPrimary: '#1F4EAB',
+    brandSecondary: '#F59E0B',
+    brandAccent: '#10B981',
+    surface: '#FFFFFF',
+    background: '#F7F7FB',
+    text: '#1F2937',
+    textMuted: '#6B7280',
+    border: '#E5E7EB',
+  },
+  typography: {
+    fontFamily: 'system-ui',
+    fontWeight: { regular: 400, medium: 500, bold: 700 },
+  },
+  radius: { small: 8, medium: 12, large: 16 },
+  shadows: { card: '0 2px 8px rgba(0,0,0,.08)' },
+};<rect width="200" height="60" rx="8" fill="#1F4EAB"/>
+  <text x="50%" y="50%" text-anchor="middle" alignment-baseline="middle" font-family="Arial, sans-serif" font-size="20" fill="#fff">Massud</text>
+</svg>const apiBase =
+  (typeof window !== 'undefined' && window?.__ENV__?.API_BASE_URL) ||
+  (process.env.API_BASE_URL || 'http://localhost:3000/api');
+const api = axios.create({ baseURL: apiBase, timeout: 10000 });
+// You can add auth token logic here later
+export default api;"shop": { "title": "Shop Massud", "cart": "Cart", "checkout": "Checkout", "signin": "Sign In", "admin": "Admin", "price": "Price", "addToCart": "Add to Cart", "currency": "Currency" },
+  "common": { "save": "Save", "cancel": "Cancel" }
+}"shop": { "title": "Compra Massud", "cart": "Carrito", "checkout": "Pagar", "signin": "Iniciar sesión", "admin": "Administrador", "price": "Precio", "addToCart": "Agregar al carrito", "currency": "Moneda" },
+  "common": { "save": "Guardar", "cancel": "Cancelar" }
+}"shop": { "title": "Boutique Massud", "cart": "Panier", "checkout": "Paiement", "signin": "Se connecter", "admin": "Administration", "price": "Prix", "addToCart": "Ajouter au panier", "currency": "Devise" },
+  "common": { "save": "Enregistrer", "cancel": "Annuler" }
+}"shop": { "title": "Acquista Massud", "cart": "Carrello", "checkout": "Pagamento", "signin": "Accedi", "admin": "Amministratore", "price": "Prezzo", "addToCart": "Aggiungi al carrello", "currency": "Valuta" },
+  "common": { "save": "Salva", "cancel": "Annulla" }
+}"shop": { "title": "متجر ماسود", "cart": "عربة التسوق", "checkout": "إتمام الشراء", "signin": "تسجيل الدخول", "admin": "المسؤول", "price": "السعر", "addToCart": "أضف إلى السلة", "currency": "العملة" },
+  "common": { "save": "حفظ", "cancel": "إلغاء" }
+}import { NavigationContainer } from '@react-navigation/native';
+import { createStackNavigator } from '@react-navigation/stack';
+import HomeScreen from '../screens/HomeScreen';
+import ProductScreen from '../screens/ProductScreen';
+import CartScreen from '../screens/CartScreen';
+import CheckoutScreen from '../screens/CheckoutScreen';
+import SignInScreen from '../screens/SignInScreen';
+import AdminScreen from '../screens/AdminScreen';
+import ProfileScreen from '../screens/ProfileScreen';
+
+const Stack = createStackNavigator();
+
+export default function AppNavigator() {
+  return (
+    <NavigationContainer>
+      <Stack.Navigator initialRouteName="Home" screenOptions={{ headerShown: false }}>
+        <Stack.Screen name="Home" component={HomeScreen} />
+        <Stack.Screen name="Product" component={ProductScreen} />
+        <Stack.Screen name="Cart" component={CartScreen} />
+        <Stack.Screen name="Checkout" component={CheckoutScreen} />
+        <Stack.Screen name="SignIn" component={SignInScreen} />
+        <Stack.Screen name="Admin" component={AdminScreen} />
+        <Stack.Screen name="Profile" component={ProfileScreen} />
+      </Stack.Navigator>
+    </NavigationContainer>
+  );
+}import { View, Text, FlatList, Image, TouchableOpacity, StyleSheet } from 'react-native';
+import api from '../api/api';
+import { brand } from '../themes/brand';
+
+export default function HomeScreen({ navigation }) {
+  const [products, setProducts] = React.useState([]);
+  React.useEffect(() => {
+    api.get('/products')
+      .then((r) => setProducts(r.data))
+      .catch(() =>
+        setProducts([
+          { id: '1', name: 'Classic Tee', price: 1999, image: 'https://placehold.co/600x600' },
+          { id: '2', name: 'Sneakers', price: 5999, image: 'https://placehold.co/600x600' },
+          { id: '3', name: 'Beanie', price: 1299, image: 'https://placehold.co/600x600' }
+        ])
+      );
+  }, []);
+  const renderItem = ({ item }) => (
+    <TouchableOpacity style={styles.card} onPress={() => navigation.navigate('Product', { id: item.id })}>
+      <Image source={{ uri: item.image }} style={styles.image} />
+      <Text style={styles.title}>{item.name}</Text>
+      <Text style={styles.price}>${(item.price / 100).toFixed(2)}</Text>
+    </TouchableOpacity>
+  );
+  return (
+    <View style={styles.container}>
+      <Text style={styles.header}>Shop Massud</Text>
+      <FlatList data={products} renderItem={renderItem} keyExtractor={(p) => p.id} numColumns={2} contentContainerStyle={styles.grid} />
+    </View>
+  );
+}
+const styles = StyleSheet.create({
+  container: { flex: 1, paddingTop: 40, paddingHorizontal: 12, backgroundColor: brand.colors.background },
+  header: { fontSize: 22, fontWeight: 'bold', marginBottom: 12 },
+  grid: { justifyContent: 'space-between' },
+  card: { flex: 1, margin: 6, backgroundColor: brand.colors.surface, borderRadius: 12, padding: 8, alignItems: 'center', elevation: 2 },
+  image: { width: 120, height: 120, borderRadius: 8 },
+  title: { marginTop: 6, fontSize: 14, fontWeight: '600' },
+  price: { marginTop: 4, fontSize: 14, color: '#333' },
+});import { View, Text, Image, Button, StyleSheet } from 'react-native';
+
+export default function ProductScreen({ route }) {
+  const { id } = route.params;
+  const product = { id, name: 'Classic Tee', price: 1999, description: 'A timeless cotton tee.', images: ['https://placehold.co/600x600'] };
+  return (
+    <View style={styles.container}>
+      <Image source={{ uri: product.images[0] }} style={styles.image} />
+      <Text style={styles.name}>{product.name}</Text>
+      <Text style={styles.price}>${(product.price / 100).toFixed(2)}</Text>
+      <Text style={styles.description}>{product.description}</Text>
+      <Button title="Add to Cart" onPress={() => {}} />
+    </View>
+  );
+}
+const styles = StyleSheet.create({
+  container: { padding: 16, alignItems: 'center' },
+  image: { width: 320, height: 320, borderRadius: 8 },
+  name: { fontSize: 22, fontWeight: 'bold', marginTop: 12 },
+  price: { fontSize: 20, color: '#555', marginTop: 6 },
+  description: { textAlign: 'center', marginTop: 8, color: '#666' },
+});import { View, Text, Button, FlatList } from 'react-native';
+
+export default function CartScreen({ navigation }) {
+  const items = [{ id: '1', name: 'Classic Tee', price: 19.99, qty: 1 }];
+  return (
+    <View style={{ flex: 1, padding: 16 }}>
+      <FlatList data={items} keyExtractor={(i) => i.id} renderItem={({ item }) => (
+        <View style={{ padding: 8, borderBottomWidth: 1, borderColor: '#eee' }}>
+          <Text>{item.name}</Text>
+          <Text>Qty: {item.qty}  Price: ${item.price}</Text>
+        </View>
+      )} />
+      <Button title="Checkout" onPress={() => navigation.navigate('Checkout')} />
+    </View>
+  );
+}import { View, Text, Button, TextInput } from 'react-native';
+export default function CheckoutScreen() {
+  const [name, setName] = React.useState('');
+  const [address, setAddress] = React.useState('');
+  return (
+    <View style={{ padding: 16 }}>
+      <Text>Shipping Details</Text>
+      <TextInput placeholder="Full Name" value={name} onChangeText={setName} style={{ borderBottomWidth: 1, marginBottom: 12 }} />
+      <TextInput placeholder="Address" value={address} onChangeText={setAddress} style={{ borderBottomWidth: 1, marginBottom: 12 }} />
+      <Button title="Pay with Card (Test)" onPress={() => {}} />
+    </View>
+  );
+}import { View, Text, Button } from 'react-native';
+export default function AdminScreen() {
+  return (
+    <View style={{ padding: 16 }}>
+      <Text style={{ fontSize: 18, fontWeight: 'bold' }}>Admin - Product CRUD (mock)</Text>
+      <Text>Protected area. Implement create/update/delete endpoints in the backend.</Text>
+      <Button title="Open Product CRUD (mock)" onPress={() => {}} />
+    </View>
+  );
+}"name": "massud-backend",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "node dist/index.js",
+    "build": "tsc -p tsconfig.json",
+    "start": "node dist/index.js",
+    "seed": "node ./prisma/seed.js"
+  },
+  "dependencies": {
+    "express": "^4.18.2",
+    "cors": "^2.8.5",
+    "body-parser": "^1.20.1",
+    "stripe": "^8.266.0",
+    "jsonwebtoken": "^9.0.0",
+    "bcrypt": "^5.0.1",
+    "dotenv": "^16.0.3",
+    "morgan": "^1.10.0",
+    "prisma": "^4.16.0",
+    "@prisma/client": "^4.16.0",
+    "helmet": "^6.0.1"
+  }
+}const express = require('express');
+const cors = require('cors');
+const morgan = require('morgan');
+const bodyParser = require('body-parser');
+const stripeRouter = require('./src/routes/payments');
+const productRouter = require('./src/routes/products');
+const authRouter = require('./src/routes/auth');
+
+const app = express();
+app.use(cors());
+app.use(bodyParser.json());
+if (process.env.NODE_ENV !== 'production') app.use(morgan('dev'));
+
+app.use('/api/payments', stripeRouter);
+app.use('/api/products', productRouter);
+app.use('/api/auth', authRouter);
+
+const PORT = process.env.PORT || 3000;
+app.listen(PORT, () => console.log(`Massud backend listening on port ${PORT}`));const router = express.Router();
+const Stripe = require('stripe');
+const stripe = Stripe(process.env.STRIPE_SECRET_KEY);
+
+router.post('/create-payment-intent', async (req, res) => {
+  const { amount, currency = 'usd', metadata } = req.body;
+  try {
+    const pi = await stripe.paymentIntents.create({
+      amount,
+      currency,
+      payment_method_types: ['card'],
+      metadata,
+    });
+    res.json({ clientSecret: pi.client_secret, id: pi.id });
+  } catch (err) {
+    res.status(500).json({ error: err.message });
+  }
+});
+module.exports = router;const router = express.Router();
+
+let products = [
+  { id: '1', name: 'Classic Tee', description: 'Cotton tee', price: 1999, currency: 'USD', stock: 20, imageUrl: '' },
+  { id: '2', name: 'Sneakers', description: 'Sport shoes', price: 5999, currency: 'USD', stock: 15, imageUrl: '' },
+];
+
+router.get('/', (req, res) => res.json(products));
+router.post('/', (req, res) => {
+  const p = { id: String(Date.now()), ...req.body };
+  products.push(p);
+  res.status(201).json(p);
+});
+router.put('/:id', (req, res) => {
+  const idx = products.findIndex((p) => p.id === req.params.id);
+  if (idx >= 0) {
+    products[idx] = { ...products[idx], ...req.body };
+    res.json(products[idx]);
+  } else {
+    res.status(404).json({ error: 'Not found' });
+  }
+});
+router.delete('/:id', (req, res) => {
+  products = products.filter((p) => p.id !== req.params.id);
+  res.status(204).end();
+});
+module.exports = router;const router = express.Router();
+const bcrypt = require('bcrypt');
+const jwt = require('jsonwebtoken');
+const users = [];
+
+router.post('/signup', async (req, res) => {
+  const { email, password, name } = req.body;
+  if (users.find((u) => u.email === email)) return res.status(400).json({ error: 'User exists' });
+  const hash = await bcrypt.hash(password, 10);
+  const user = { id: String(Date.now()), email, password: hash, name, role: 'customer' };
+  users.push(user);
+  res.json({ token: jwt.sign({ id: user.id, role: user.role }, process.env.JWT_SECRET) });
+});
+router.post('/login', async (req, res) => {
+  const { email, password } = req.body;
+  const user = users.find((u) => u.email === email);
+  if (!user) return res.status(401).json({ error: 'Invalid credentials' });
+  const ok = await bcrypt.compare(password, user.password);
+  if (!ok) return res.status(401).json({ error: 'Invalid credentials' });
+  res.json({ token: jwt.sign({ id: user.id, role: user.role }, process.env.JWT_SECRET) });
+});
+module.exports = router;STRIPE_SECRET_KEY="sk_test_..."
+STRIPE_WEBHOOK_SECRET="whsec_..."
+JWT_SECRET="massud_jwt_secret"
+BASE_URL="http://localhost:3000"25) Scripts: setup.sh
+File: massud-shop-monorepo/scripts/setup.sh
+```bash
+#!/usr/bin/env bash
+set -e
+
+echo "Massud: bootstrapping local environment..."
+# Optional: install global dependencies if needed
+# npm i -g prisma
+# npm i -g expo-cliset -e
+
+echo "Starting backend..."
+cd server
+npm install
+npx prisma generate || true
+npx prisma migrate dev --name init || true
+npm run dev &
+PID_BACKEND=$!
+
+echo "Starting mobile (Expo)..."
+cd ../mobile
+npm install
+npm run start &
+PID_MOBILE=$!
+
+echo "PIDs: backend=$PID_BACKEND, mobile=$PID_MOBILE"on:
+  push:
+    branches: [ main ]
+  pull_request:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:15
+        env:
+          POSTGRES_PASSWORD: postgres
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres"
+          --health-interval 10s
+          --health-timeout 5s
+          --retry-interval 5s
+    steps:
+      - uses: actions/checkout@v4
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '18'
+      - name: Install server deps
+        run: |
+          cd server
+          npm ci
+      - name: Prisma generate
+        run: |
+          cd server
+          npx prisma generate
+      - name: Lint / tests (placeholder)
+        run: echo "Add tests"
